@@ -1,4 +1,4 @@
-package com.example.lab5_25_26
+package com.example.hetnall5
 
 import org.junit.Test
 
