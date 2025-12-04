@@ -29,6 +29,6 @@ class MySensor(private val hostActivity: MainActivity) : SensorEventListener {
     }
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {
-        
+
     }
 }
