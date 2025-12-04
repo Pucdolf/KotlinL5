@@ -111,7 +111,7 @@ class MainActivity :
             }
             bounceSound.start()
 
-            if (hitCounterValue % 10 == 0) {
+            if (hitCounterValue > 0 && hitCounterValue % 10 == 0) {
                 if (celebrationSound.isPlaying) {
                     celebrationSound.seekTo(0)
                 }

@@ -70,7 +70,6 @@ class MyRenderer : GLSurfaceView.Renderer {
 
         hitCount = 0
         touchingWall = false
-        listener?.onWallHit(hitCount)
     }
 
     override fun onDrawFrame(gl: GL10?) {
