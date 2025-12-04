@@ -11,45 +11,54 @@ import android.os.Bundle
 
 class MainActivity : AppCompatActivity(), SensorEventListener {
 
-    private lateinit var glSurfaceView: GLSurfaceView
-    private lateinit var renderer: MyRenderer
+    private lateinit var openGlSurface: GLSurfaceView
+    private lateinit var ballRenderer: MyRenderer
 
-    private lateinit var sensorManager: SensorManager
-    private var accelerometer: Sensor? = null
+    private lateinit var motionSensorManager: SensorManager
+    private var motionSensor: Sensor? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        renderer = MyRenderer()
-        val view = MyGLSurfaceView(this)
-        view.setRenderer(renderer)
-        glSurfaceView = view
-        setContentView(glSurfaceView)
 
-        sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
-        accelerometer = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
+        ballRenderer = MyRenderer()
+        val gameSurface = MyGLSurfaceView(this)
+        gameSurface.setRenderer(ballRenderer)
+        openGlSurface = gameSurface
+        setContentView(openGlSurface)
+
+
+        motionSensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
+        motionSensor = motionSensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
     }
 
     override fun onResume() {
         super.onResume()
-        glSurfaceView.onResume()
-        accelerometer?.let {
-            sensorManager.registerListener(this, it, SensorManager.SENSOR_DELAY_GAME)
+        openGlSurface.onResume()
+        motionSensor?.let { sensor ->
+            motionSensorManager.registerListener(
+                this,
+                sensor,
+                SensorManager.SENSOR_DELAY_GAME
+            )
         }
     }
 
     override fun onPause() {
         super.onPause()
-        glSurfaceView.onPause()
-        sensorManager.unregisterListener(this)
+        openGlSurface.onPause()
+        motionSensorManager.unregisterListener(this)
     }
 
-    override fun onSensorChanged(event: SensorEvent?) {
-        if (event?.sensor?.type == Sensor.TYPE_ACCELEROMETER) {
-            val ay = event.values[1]   // teraz oś Y (lewo/prawo przy landscape)
-            renderer.setAcceleration(-ay)
+    override fun onSensorChanged(sensorEvent: SensorEvent?) {
+        if (sensorEvent?.sensor?.type == Sensor.TYPE_ACCELEROMETER) {
+
+            val tiltY = sensorEvent.values[1]
+            ballRenderer.updateAcceleration(-tiltY)
         }
     }
 
-    override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) { }
+    override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {
+
+    }
 }
