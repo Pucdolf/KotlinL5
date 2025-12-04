@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.hetnall5"
+    namespace = "com.example.lab5_25_26"
     compileSdk = 36
 
     defaultConfig {

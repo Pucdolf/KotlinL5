@@ -1,4 +1,4 @@
-package com.example.hetnall5
+package com.example.lab5_25_26
 
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4

@@ -1,4 +1,4 @@
-package com.example.hetnall5
+package com.example.lab5_25_26
 
 import android.content.Context
 import android.hardware.Sensor
